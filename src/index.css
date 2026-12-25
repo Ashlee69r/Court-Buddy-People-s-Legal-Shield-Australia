@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 20mm 16mm 20mm 22mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide site chrome, navigation, and non-printable interactive controls */
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Expand main workspace container to full A4 printable width */
+  main {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* If the Export Case Pack modal is open, print only the compiled brief cleanly */
+  body.print-modal-active main {
+    display: none !important;
+  }
+
+  .print-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .print-modal-sheet {
+    position: static !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .print-modal-body {
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-modal-body pre {
+    border: none !important;
+    padding: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    color: #000000 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  /* Heading & paragraph pagination hygiene */
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #000000 !important;
+  }
+
+  p,
+  li,
+  dd,
+  dt {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Flatten cards, borders, and shadows for crisp ink output */
+  section,
+  article,
+  aside,
+  figure {
+    box-shadow: none !important;
+    background-color: #ffffff !important;
+  }
+
+  figure,
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* =====================================================================
+     MAJOR SECTION PAGE-BREAK PAGINATION
+     ===================================================================== */
+  .print-page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .print-section-break {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-section-break:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  /* Stack multi-column workspace grids cleanly on A4 portrait */
+  .print-stack {
+    display: block !important;
+  }
+
+  .print-stack > * + * {
+    margin-top: 16pt !important;
+  }
+
+  /* Clean form controls when printing Intake or Oral Script sections */
+  input,
+  select,
+  textarea {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 0.75pt solid #cbd5e1 !important;
+    border-radius: 0 !important;
+    padding: 2pt 0 !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    resize: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+
+  /* =====================================================================
+     AFFIDAVIT DOCUMENT PRINT FORMATTING (Formal Australian Court Filing)
+     ===================================================================== */
+  .print-affidavit-document {
+    position: static !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-affidavit-document:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-affidavit-header {
+    border-bottom: 1.25pt solid #000000 !important;
+    padding-bottom: 10pt !important;
+    margin-bottom: 14pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .print-affidavit-body {
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-size: 11.5pt !important;
+    line-height: 1.65 !important;
+    color: #000000 !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-affidavit-list {
+    margin-top: 12pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .print-affidavit-paragraph {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+    margin-bottom: 11pt !important;
+    grid-template-columns: 24pt 1fr !important;
+  }
+
+  /* Keep Affidavit Jurat intact and break cleanly before the Citation Footer schedule */
+  .print-affidavit-jurat {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border-top: 1pt solid #000000 !important;
+    margin-top: 22pt !important;
+    padding-top: 12pt !important;
+    font-size: 10pt !important;
+    line-height: 1.75 !important;
+    color: #000000 !important;
+  }
+
+  .print-affidavit-jurat:not(:last-child) {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-affidavit-citation-footer {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+    border-top: 1.25pt solid #000000 !important;
+    padding-top: 12pt !important;
+  }
+
+  .print-affidavit-citation-footer table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .print-affidavit-citation-footer thead {
+    display: table-header-group !important;
+  }
+
+  .print-affidavit-citation-footer tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* =====================================================================
+     EVIDENCE LEDGER & COURT BOOK TABLE PRINT FORMATTING
+     ===================================================================== */
+  .print-table-wrap,
+  .print-evidence-table {
+    overflow: visible !important;
+    border: 0.75pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-table-wrap:last-child,
+  .print-evidence-table:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-table-wrap table {
+    min-width: 0 !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .print-table-wrap thead {
+    display: table-header-group !important;
+  }
+
+  .print-table-wrap tfoot {
+    display: table-footer-group !important;
+  }
+
+  .print-table-wrap th {
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
+    border-bottom: 1pt solid #64748b !important;
+    padding: 6pt 7pt !important;
+    font-size: 8.5pt !important;
+  }
+
+  .print-table-wrap tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-table-wrap td {
+    padding: 6pt 7pt !important;
+    border-bottom: 0.5pt solid #cbd5e1 !important;
+    color: #0f172a !important;
+    vertical-align: top !important;
+  }
+
+  .print-status-plain {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    color: #0f172a !important;
+    font-weight: 500 !important;
+  }
+
+  /* Chronology entries avoid mid-entry splits and break cleanly after major timelines */
+  .print-chronology-list {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print-chronology-list:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  .print-chronology-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+    break-after: auto !important;
+    padding: 8pt 0 !important;
+  }
+
+  /* Reset interactive zoom/pan transforms when printing diagrams */
+  .print-reset-transform {
+    transform: none !important;
+  }
+
+  /* Clean link and button styling when kept visible in checklists */
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+}

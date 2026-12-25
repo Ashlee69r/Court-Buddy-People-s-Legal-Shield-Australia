@@ -1,0 +1,6 @@
+{
+  "name": "Court Buddy — People's Legal Shield Australia",
+  "description": "Structured Australian court preparation, evidence chronology, affidavit drafting, and courtroom protocol workspace for self-represented litigants.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

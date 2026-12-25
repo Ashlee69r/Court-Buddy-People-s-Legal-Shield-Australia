@@ -1,0 +1,44 @@
+name: Court Buddy Australia CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check (TypeScript strict)
+        run: npm run lint
+
+      - name: Run Australian legal & crypto regression suite
+        run: npm test
+
+      - name: Build production PWA bundle
+        run: npm run build
+
+      - name: Build Offline Windows Portable ZIP
+        run: npm run build:portable
+
+      - name: Verify ZIP archive integrity
+        run: python3 -m zipfile -t release/CourtBuddy-Australia-Windows-Portable.zip
+
+      - name: Upload Windows Portable ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CourtBuddy-Australia-Windows-Portable
+          path: release/CourtBuddy-Australia-Windows-Portable.zip
